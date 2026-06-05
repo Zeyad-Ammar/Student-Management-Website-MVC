@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewData["Title"] = "DeleteView";
+}
+@model clsDepartment
+
+
+
+<style>
+
+    h1 {
+        color: red;
+    }
+
+    h5 {
+        color: crimson
+    }
+</style>
+<h1>Sure To Delete Department @Model.Name</h1>
+
+
+<div class="card" style="width: 18rem;background-color:chocolate">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Name): </h5>@Model.Name</li>
+        <li class="list-group-item"><a asp-controller="Department" asp-action="Delete" asp-route-id="@Model.Id" class=" btn btn-danger" onclick="return confirm ('are you sure delete @Model.Name');">Delete</a></li>
+        <li class="list-group-item">  <a asp-controller="Department" asp-action="GetAll" class="btn btn-secondary">Cancel</a></li>
+    </ul>
+</div>

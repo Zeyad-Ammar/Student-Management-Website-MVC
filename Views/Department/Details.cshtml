@@ -1,0 +1,62 @@
+﻿
+@{
+    ViewData["Title"] = "Details";
+}
+@model clsDepartment
+
+
+<style>
+
+    h5 {
+        color: coral
+    }
+</style>
+<h1>Details of @Model.Name</h1>
+<div class="card" style="width: 18rem;">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Name): </h5>@Model.Name</li>
+        <li class="list-group-item"><h5>Number Of Students: </h5>@Model.Students.Count</li>
+    </ul>
+</div>
+
+<h1>The Department Students</h1>
+
+@{
+   
+    <table class="table table-hover table-striped table-bordered ">
+
+        <th>Id</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Address</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Department.Name</th>
+
+
+
+        @foreach (clsStudent student in Model.Students)
+        {
+            <tr>
+                <td>@student.Id</td>
+                <td>@student.Name</td>
+                <td>@student.Age</td>
+                <td>@student.Address</td>
+                <td>@student.Phone</td>
+                <td>@student.Email</td>
+                <td>@student.Department.Name</td>
+                <td>
+                    <a asp-controller="Student" asp-action="Details" asp-route-id="@student.Id" class=" btn btn-primary">Details</a>
+                    <a asp-controller="Student" asp-action="Edit" asp-route-id="@student.Id" class=" btn btn-success">Edit</a>
+                    <a asp-controller="Student" asp-action="DeleteView" asp-route-id="@student.Id" class=" btn btn-danger">Delete</a>
+                </td>
+
+
+            </tr>
+        }
+
+
+    </table>
+    
+      <a asp-controller="Department" asp-action="GetAll" class="btn btn-secondary">Cancel</a>
+}

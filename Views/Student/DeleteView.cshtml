@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "DeleteView";
+}
+
+<style>
+
+    h1 {
+        color: red;
+    }
+
+    h5 {
+        color: crimson
+    }
+</style>
+<h1>Sure To Delete Student @Model.Name</h1>
+
+@model clsStudent
+
+
+<div class="card" style="width: 18rem;background-color:chocolate">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Name): </h5>@Model.Name</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Age): </h5>@Model.Age</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Address): </h5>@Model.Address</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Email): </h5>@Model.Email</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Phone): </h5>@Model.Phone</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Department.Name): </h5>@Model.Department.Name</li>
+        <li class="list-group-item"><a asp-controller="Student" asp-action="Delete" asp-route-id="@Model.Id" class=" btn btn-danger" onclick="return confirm ('are you sure delete @Model.Name');">Delete</a></li>
+        <li class="list-group-item">  <a asp-controller="Student" asp-action="GetAll" class="btn btn-secondary">Cancel</a></li>
+    </ul>
+</div>

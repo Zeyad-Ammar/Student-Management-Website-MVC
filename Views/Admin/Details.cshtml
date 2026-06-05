@@ -1,0 +1,23 @@
+﻿
+@{
+    ViewData["Title"] = "Details";
+}
+
+
+
+@model clsAdmin
+<style>
+
+    h5 {
+        color: coral
+    }
+</style>
+<h1>Details of @Model.Name</h1>
+
+<div class="card" style="width: 18rem;">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Name): </h5>@Model.Name</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Email): </h5>@Model.Email</li>
+        <li class="list-group-item">  <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancel</a>          <a asp-controller="Admin" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">   Edit   </a></li>
+    </ul>
+</div>

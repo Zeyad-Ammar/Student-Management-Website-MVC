@@ -1,0 +1,38 @@
+﻿
+@{
+    ViewData["Title"] = "Details";
+}
+@model clsStudent
+
+<style>
+
+    h5 {
+        color: coral
+    }
+
+    .sidebar {
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+    }
+
+    .main-content {
+        margin-right: 250px; /* same width as sidebar */
+        padding: 20px;
+    }
+</style>
+<h1>Details of @Model.Name</h1>
+
+<div class="card" style="width: 18rem;">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Name): </h5>@Model.Name</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Age): </h5>@Model.Age</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Address): </h5>@Model.Address</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Email): </h5>@Model.Email</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Phone): </h5>@Model.Phone</li>
+        <li class="list-group-item"><h5>@Html.DisplayNameFor(s => s.Department.Name): </h5>@Model.Department.Name</li>
+        <li class="list-group-item">  <a asp-controller="Student" asp-action="GetAll" class="btn btn-secondary">Cancel</a></li>
+    </ul>
+</div>
